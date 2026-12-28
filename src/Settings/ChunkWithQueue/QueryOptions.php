@@ -10,13 +10,18 @@ class QueryOptions
 	public readonly string $attributeKeyName;
 
 	/**
-	 * @param string $keyName unique key for chunk DB query
+	 * @param string $keyName                         unique key for chunk DB query
+	 * @param bool   $getMaxKeyValueFromNewModelQuery take max key value from a new model query (with its global scopes) instead of the given query
+	 * @param bool   $getMinKeyValueFromNewModelQuery take min key value from a new model query (with its global scopes) instead of the given query
+	 * @param bool   $newModelQueryWithoutScopes      ignore global scopes in that new model query. Needed when chunked items
+	 *                                                are hidden by a scope, e.g. soft deleted ones
 	 */
 	public function __construct(
 		public readonly string $keyName,
 		?string $attributeKeyName = null,
 		public readonly bool $getMaxKeyValueFromNewModelQuery = false,
 		public readonly bool $getMinKeyValueFromNewModelQuery = false,
+		public readonly bool $newModelQueryWithoutScopes = false,
 	) {
 		$this->attributeKeyName = $attributeKeyName ?? Str::contains($this->keyName, '.')
 				? mb_trim(explode('.', $this->keyName)[1], '\'"')
