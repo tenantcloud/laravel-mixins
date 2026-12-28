@@ -9,7 +9,7 @@
 		"illuminate/support": "^9.0|^10.0|^11.0|^12.0",
 		"webmozart/assert": "^1.9",
 		"anourvalar/eloquent-serialize": "^1.2",
-		"laravel/serializable-closure": "^1.1",
+		"laravel/serializable-closure": "^2.0.16",
 		"illuminate/contracts": "^12.0"
 	},
 	"require-dev": {

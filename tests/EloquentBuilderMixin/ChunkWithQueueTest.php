@@ -5,12 +5,14 @@ namespace Tests\EloquentBuilderMixin;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\TestWith;
 use TenantCloud\Mixins\Jobs\GenerateChunksJob;
 use TenantCloud\Mixins\Mixins\EloquentBuilderMixin;
 use TenantCloud\Mixins\Queue\Handlers\Serializable\ItemHandler;
 use TenantCloud\Mixins\Settings\ChunkWithQueue\ChunkWithQueueSettings;
 use TenantCloud\Mixins\Settings\ChunkWithQueue\QueryOptions;
 use Tests\Database\Factories\TestStubFactory;
+use Tests\Database\Models\SoftDeletableTestStub;
 use Tests\Database\Models\TestStub;
 use Tests\EloquentBuilderMixin\Stubs\HandlerStub;
 use Tests\EloquentBuilderMixin\Stubs\HandlerWithConstructorStub;
@@ -142,6 +144,36 @@ class ChunkWithQueueTest extends TestCase
 		Queue::assertPushed(GenerateChunksJob::class, 1);
 	}
 
+	#[TestWith([false, 1])]
+	#[TestWith([true, 3])]
+	public function testWholeTableQueryScopes(bool $withoutScopes, int $expectedJobs): void
+	{
+		Queue::fake();
+
+		$firstModel = $this->generateTestModel();
+		$this->generateTestModel();
+		$lastModel = $this->generateTestModel();
+
+		SoftDeletableTestStub::query()->whereKey([$firstModel->getKey(), $lastModel->getKey()])->delete();
+
+		SoftDeletableTestStub::onlyTrashed()->chunkWithQueue(HandlerStub::class, $this->wholeTableSettings($withoutScopes));
+
+		Queue::assertPushed(GenerateChunksJob::class, $expectedJobs);
+	}
+
+	#[TestWith([false, 0])]
+	#[TestWith([true, 1])]
+	public function testWholeTableQueryScopesWhenAllItemsAreHidden(bool $withoutScopes, int $expectedJobs): void
+	{
+		Queue::fake();
+
+		SoftDeletableTestStub::query()->whereKey($this->generateTestModel()->getKey())->delete();
+
+		SoftDeletableTestStub::onlyTrashed()->chunkWithQueue(HandlerStub::class, $this->wholeTableSettings($withoutScopes));
+
+		Queue::assertPushed(GenerateChunksJob::class, $expectedJobs);
+	}
+
 	public function testJobNotFiredIfNoItemsExisting(): void
 	{
 		Queue::fake();
@@ -171,6 +203,21 @@ class ChunkWithQueueTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 		TestStub::query()->chunkWithQueue(TestStub::class);
+	}
+
+	private function wholeTableSettings(bool $withoutScopes): ChunkWithQueueSettings
+	{
+		$settings = ChunkWithQueueSettings::defaultSettings();
+		$settings->chunkOptions->chunkSize = 1;
+		$settings->chunkOptions->pieceSize = 1;
+		$settings->queryOptions = new QueryOptions(
+			'id',
+			getMaxKeyValueFromNewModelQuery: true,
+			getMinKeyValueFromNewModelQuery: true,
+			newModelQueryWithoutScopes: $withoutScopes,
+		);
+
+		return $settings;
 	}
 
 	/**

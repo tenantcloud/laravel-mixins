@@ -243,10 +243,14 @@ class EloquentBuilderMixin extends QueryBuilderMixin
 			/** @var Builder $query */
 			$query = clone $this;
 
+			$newModelQuery = fn () => $settings->queryOptions->newModelQueryWithoutScopes
+				? $this->getModel()->newQueryWithoutScopes()
+				: $this->getModel()->newQuery();
+
 			$maxKeyValue = optional(
 				DB::query()
 					->fromSub(
-						($settings->queryOptions->getMaxKeyValueFromNewModelQuery ? $this->getModel()->newQuery() : $this->clone())
+						($settings->queryOptions->getMaxKeyValueFromNewModelQuery ? $newModelQuery() : $this->clone())
 							->toBase()
 							->orderBy($settings->queryOptions->keyName, 'desc')
 							->limit(1),
@@ -258,7 +262,7 @@ class EloquentBuilderMixin extends QueryBuilderMixin
 			$minKeyValue = optional(
 				DB::query()
 					->fromSub(
-						($settings->queryOptions->getMinKeyValueFromNewModelQuery ? $this->getModel()->newQuery() : $this->clone())
+						($settings->queryOptions->getMinKeyValueFromNewModelQuery ? $newModelQuery() : $this->clone())
 							->toBase()
 							->orderBy($settings->queryOptions->keyName)
 							->limit(1),
