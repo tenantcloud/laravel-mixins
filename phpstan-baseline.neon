@@ -1,0 +1,73 @@
+parameters:
+	ignoreErrors:
+		-
+			rawMessage: 'Parameter #1 of callable (callable(TModel): mixed)|(callable(): mixed&TenantCloud\Mixins\Queue\Handlers\Contracts\QueuedChunkHandler<TModel of Illuminate\Database\Eloquent\Model>)|(callable(): mixed&TenantCloud\Mixins\Queue\Handlers\Contracts\QueuedItemHandler<TModel of Illuminate\Database\Eloquent\Model>) expects TModel of Illuminate\Database\Eloquent\Model, Illuminate\Database\Eloquent\Collection<int, TModel of Illuminate\Database\Eloquent\Model> given.'
+			identifier: argument.type
+			count: 1
+			path: src/Jobs/HandleChunkJob.php
+
+		-
+			rawMessage: Foreach key variable $key is never read.
+			identifier: foreach.unusedKey
+			count: 1
+			path: src/Mixins/ArrMixin.php
+
+		-
+			rawMessage: Right side of && is always true.
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 1
+			path: src/Mixins/CollectionMixin.php
+
+		-
+			rawMessage: 'Unable to resolve the template type TGroupKey in call to method Illuminate\Support\Collection<(int|string),mixed>::groupBy()'
+			identifier: argument.templateType
+			count: 1
+			path: src/Mixins/CollectionMixin.php
+
+		-
+			rawMessage: 'Call to function unset() contains undefined variable $alias.'
+			identifier: unset.variable
+			count: 1
+			path: src/Mixins/EloquentBuilderMixin.php
+
+		-
+			rawMessage: 'Parameter #1 $query of method Illuminate\Database\Eloquent\Relations\Relation<*,*,*>::getRelationExistenceQuery() contains unresolvable type.'
+			identifier: argument.unresolvableType
+			count: 2
+			path: src/Mixins/EloquentBuilderMixin.php
+
+		-
+			rawMessage: 'Parameter #2 $parentQuery of method Illuminate\Database\Eloquent\Relations\Relation<*,*,*>::getRelationExistenceQuery() contains unresolvable type.'
+			identifier: argument.unresolvableType
+			count: 2
+			path: src/Mixins/EloquentBuilderMixin.php
+
+		-
+			rawMessage: 'Parameter #3 $columns of method Illuminate\Database\Eloquent\Relations\Relation<*,*,*>::getRelationExistenceQuery() expects array<string>|string, Illuminate\Database\Query\Expression given.'
+			identifier: argument.type
+			count: 1
+			path: src/Mixins/EloquentBuilderMixin.php
+
+		-
+			rawMessage: 'Generic type Illuminate\Database\Eloquent\Relations\HasMany<Tests\Database\Models\TestStub> in PHPDoc tag @return does not specify all template types of class Illuminate\Database\Eloquent\Relations\HasMany: TRelatedModel, TDeclaringModel'
+			identifier: generics.lessTypes
+			count: 1
+			path: tests/Database/Models/TestStub.php
+
+		-
+			rawMessage: 'Method Tests\Database\Models\TestStub::children() should return Illuminate\Database\Eloquent\Relations\HasMany<Tests\Database\Models\TestStub> but returns Illuminate\Database\Eloquent\Relations\HasMany<Tests\Database\Models\TestStub, $this(Tests\Database\Models\TestStub)>.'
+			identifier: return.type
+			count: 1
+			path: tests/Database/Models/TestStub.php
+
+		-
+			rawMessage: 'Parameter #1 $handler of class TenantCloud\Mixins\Queue\Handlers\Serializable\ItemHandler constructor expects (callable(TModel): mixed)|class-string<TenantCloud\Mixins\Queue\Handlers\Contracts\QueuedItemHandler<TModel of Illuminate\Database\Eloquent\Model>>|TenantCloud\Mixins\Queue\Handlers\Contracts\QueuedItemHandler<TModel of Illuminate\Database\Eloquent\Model>, Tests\EloquentBuilderMixin\Stubs\SimpleJobWithoutParams given.'
+			identifier: argument.type
+			count: 1
+			path: tests/EloquentBuilderMixin/ChunkWithQueueTest.php
+
+		-
+			rawMessage: 'Call to static method PHPUnit\Framework\Assert::assertNull() with int will always evaluate to false.'
+			identifier: staticMethod.impossibleType
+			count: 1
+			path: tests/HasOneOrManyMixin/DisassociateTest.php
